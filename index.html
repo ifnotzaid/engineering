@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zaid Husam Eddin, software engineer</title>
+  <meta name="description" content="Software engineer in Istanbul. A checkout that charges once even when you break it, and an AI assistant that shows its sources.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="name" href="./">Zaid Husam Eddin</a>
+  <nav aria-label="Main">
+    <a class="work" href="#pay-in-4">Work</a>
+    <a href="https://github.com/ifnotzaid">GitHub</a>
+    <a href="https://www.linkedin.com/in/zaid-husam-eddin">LinkedIn</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="intro wrap">
+    <h1>Software that holds up. <span>AI you can check.</span></h1>
+    <div class="who">
+      <p>I’m Zaid, a software engineer in Istanbul. I graduated from Istinye University in 2026, and I build things that keep working when something goes wrong.</p>
+      <!-- CV: when Zaid_Husam_Eddin_CV.pdf is here, replace this span with
+           <a class="button" href="Zaid_Husam_Eddin_CV.pdf" download>Download CV</a> -->
+      <span class="button waiting">CV coming soon</span>
+    </div>
+
+    <div class="tiles">
+      <a class="tile" href="#pay-in-4">
+        <h2>Pay in 4</h2>
+        <p>A checkout that charges once, even when you break it.</p>
+        <img src="img/pay-tile-1090.webp" srcset="img/pay-tile-640.webp 640w, img/pay-tile-1090.webp 1090w" sizes="(max-width: 700px) 92vw, 46vw" width="1090" height="780" alt="A glowing lamp next to the result of a test: 2 requests sent, 1 charge at the bank.">
+      </a>
+      <a class="tile" href="https://github.com/ifnotzaid/bank-assistant">
+        <h2>Bank assistant</h2>
+        <p>An AI that shows its sources, or says it doesn’t know.</p>
+        <img src="img/bank-tile-1090.webp" srcset="img/bank-tile-640.webp 640w, img/bank-tile-1090.webp 1090w" sizes="(max-width: 700px) 92vw, 46vw" width="1090" height="780" alt="A paper receipt listing the steps the assistant took to answer a question about a loan.">
+      </a>
+    </div>
+  </section>
+
+  <article class="product" id="pay-in-4">
+    <header class="wrap opening">
+      <p class="label">Pay in 4</p>
+      <h2>Break the checkout. It still charges once.</h2>
+      <p class="lead">When the answer to a payment gets lost, a shop can’t tell whether the customer paid. Trying again might charge them twice. This small buy-now-pay-later shop lets you cause that problem on purpose and watch the server get it right.</p>
+      <p class="links">
+        <a class="button" href="https://pay-in-4.onrender.com">Try to break it</a>
+        <a href="https://github.com/ifnotzaid/pay-in-4">Read the code</a>
+      </p>
+      <p class="fine">The demo sleeps when nobody visits, so it can take up to a minute to open.</p>
+    </header>
+
+    <figure class="screen">
+      <picture>
+        <source media="(max-width: 700px)" srcset="img/pay-phone-780.webp 780w, img/pay-phone-1170.webp 1170w" sizes="84vw" width="1170" height="2300">
+        <img src="img/pay-screen-1600.webp" srcset="img/pay-screen-1600.webp 1600w, img/pay-screen-2560.webp 2560w" sizes="(max-width: 1320px) 92vw, 1200px" width="2560" height="1130" loading="lazy" alt="The Break it page. Four buttons each cause a different failure. After “Lose the bank’s answer”, it reads 2 requests sent, 1 charge at the bank.">
+      </picture>
+    </figure>
+
+    <section class="replay wrap" aria-labelledby="replay-title">
+      <div class="choose">
+        <h3 id="replay-title">Pick a failure</h3>
+        <fieldset>
+          <legend class="unseen">Failure to replay</legend>
+          <label><input type="radio" name="run" id="run-bank" checked><span><b>Lose the bank’s answer</b>The bank charges, the shop never hears back</span></label>
+          <label><input type="radio" name="run" id="run-drop"><span><b>Lose the connection</b>The browser hangs up, then tries again</span></label>
+          <label><input type="radio" name="run" id="run-double"><span><b>Double-click Pay</b>The same payment, sent twice at once</span></label>
+          <label><input type="radio" name="run" id="run-tabs"><span><b>Pay from two tabs</b>Two different payments at once</span></label>
+        </fieldset>
+        <p class="fine">Server logs recorded from the live demo on December 24, 2026.</p>
+      </div>
+
+      <div class="logs">
+        <div class="log" id="log-bank">
+          <h4>2 requests, 1 charge</h4>
+          <p>The server doesn’t guess. It asks the bank again with the same reference, and the bank recognizes it.</p>
+          <ol>
+            <li><time>0 ms</time><b>Request A</b><span>Request received.</span></li>
+            <li><time>7 ms</time><b>Request A</b><span>Row locked, rules checked. Saved together: idempotency key and pending payment.</span></li>
+            <li><time>9 ms</time><b>Request A</b><span>Asking the bank to charge $12.00, reference a8d5ca12.</span></li>
+            <li class="bad"><time>1517 ms</time><b>Request A</b><span>No answer from the bank. The payment stays pending: we do not know if it charged.</span></li>
+            <li><time>2583 ms</time><b>A, retried</b><span>Request received.</span></li>
+            <li><time>2587 ms</time><b>A, retried</b><span>This idempotency key is already saved. Not charging. Waiting for the first result.</span></li>
+            <li><time>3416 ms</time><b>Retry job</b><span>Asking the bank to charge $12.00, reference a8d5ca12.</span></li>
+            <li class="key"><time>3770 ms</time><b>Bank</b><span>Reference a8d5ca12 was already handled. Same answer as before, no new charge.</span></li>
+            <li><time>3786 ms</time><b>Retry job</b><span>Saved together: payment result, ledger entries, response for this key.</span></li>
+            <li><time>3811 ms</time><b>A, retried</b><span>Returned the saved response of the first request.</span></li>
+          </ol>
+        </div>
+        <div class="log" id="log-drop">
+          <h4>2 requests, 1 charge</h4>
+          <p>The server finishes the payment even though nobody is listening. The second try gets the saved answer.</p>
+          <ol>
+            <li><time>0 ms</time><b>Request A</b><span>Request received.</span></li>
+            <li><time>7 ms</time><b>Request A</b><span>Row locked, rules checked. Saved together: idempotency key and pending payment.</span></li>
+            <li><time>9 ms</time><b>Request A</b><span>Asking the bank to charge $12.00, reference 06e091b4.</span></li>
+            <li><time>364 ms</time><b>Bank</b><span>Reference 06e091b4 done.</span></li>
+            <li><time>374 ms</time><b>Request A</b><span>Saved together: payment result, ledger entries, response for this key.</span></li>
+            <li><time>794 ms</time><b>Request B</b><span>Request received.</span></li>
+            <li class="key"><time>798 ms</time><b>Request B</b><span>This idempotency key is already saved. Not charging. Waiting for the first result.</span></li>
+            <li><time>800 ms</time><b>Request B</b><span>Returned the saved response of the first request.</span></li>
+          </ol>
+        </div>
+        <div class="log" id="log-double">
+          <h4>2 requests, 1 charge</h4>
+          <p>Both clicks carry the same key. The database accepts a key once, so the second click waits for the first answer.</p>
+          <ol>
+            <li><time>0 ms</time><b>Request A</b><span>Request received.</span></li>
+            <li><time>1 ms</time><b>Request B</b><span>Request received.</span></li>
+            <li><time>18 ms</time><b>Request A</b><span>Row locked, rules checked. Saved together: idempotency key and pending payment.</span></li>
+            <li class="key"><time>20 ms</time><b>Request B</b><span>This idempotency key is already saved. Not charging. Waiting for the first result.</span></li>
+            <li><time>21 ms</time><b>Request A</b><span>Asking the bank to charge $12.00, reference b75018f6.</span></li>
+            <li><time>375 ms</time><b>Bank</b><span>Reference b75018f6 done.</span></li>
+            <li><time>397 ms</time><b>Request A</b><span>Saved together: payment result, ledger entries, response for this key.</span></li>
+            <li><time>488 ms</time><b>Request B</b><span>Returned the saved response of the first request.</span></li>
+          </ol>
+        </div>
+        <div class="log" id="log-tabs">
+          <h4>2 requests, 1 charge</h4>
+          <p>The keys are different, so a key can’t help. The first request locks the order and the second is refused.</p>
+          <ol>
+            <li><time>0 ms</time><b>Request B</b><span>Request received.</span></li>
+            <li><time>2 ms</time><b>Request A</b><span>Request received.</span></li>
+            <li><time>7 ms</time><b>Request B</b><span>Row locked, rules checked. Saved together: idempotency key and pending payment.</span></li>
+            <li><time>9 ms</time><b>Request B</b><span>Asking the bank to charge $12.00, reference 991937a0.</span></li>
+            <li class="key"><time>10 ms</time><b>Request A</b><span>Refused: another payment for this order is already in progress.</span></li>
+            <li><time>364 ms</time><b>Bank</b><span>Reference 991937a0 done.</span></li>
+            <li><time>375 ms</time><b>Request B</b><span>Saved together: payment result, ledger entries, response for this key.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts wrap">
+      <div>
+        <h3>How it works</h3>
+        <p>The server saves the payment as pending before it talks to the bank, and saves the result after. If anything breaks in between, the pending record is still there, and a background job finishes it.</p>
+        <p>TypeScript, Node, PostgreSQL and React. <a href="https://github.com/ifnotzaid/pay-in-4/blob/main/docs/DESIGN.md">Read the one-page design</a></p>
+      </div>
+      <div>
+        <h3>How it’s tested</h3>
+        <p>43 automated tests. They include 10 identical payments sent at once, and 60 random actions after which the orders, the ledger and the bank must still agree. The API tests run against a real PostgreSQL database.</p>
+      </div>
+      <div>
+        <h3>What it leaves out</h3>
+        <p>The money and the bank are fake. Charging once also depends on the bank handling each reference once. Large payment providers offer that, but it is their promise.</p>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer class="wrap bottom">
+  <p>Zaid Husam Eddin, Istanbul</p>
+  <p><a href="https://github.com/ifnotzaid">GitHub</a> <a href="https://www.linkedin.com/in/zaid-husam-eddin">LinkedIn</a></p>
+</footer>
+</body>
+</html>
