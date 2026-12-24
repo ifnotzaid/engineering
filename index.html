@@ -6,16 +6,19 @@
   <title>Zaid Husam Eddin, software engineer</title>
   <meta name="description" content="I build reliable software, including AI that shows its sources. Software engineer in Istanbul.">
   <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://ifnotzaid.github.io/engineering/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ifnotzaid.github.io/engineering/">
+  <meta property="og:title" content="Zaid Husam Eddin, software engineer">
+  <meta property="og:description" content="I build reliable software, including AI that shows its sources.">
+  <meta property="og:image" content="https://ifnotzaid.github.io/engineering/img/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Software that holds up. AI you can check.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <!-- Preview only: ?accent=navy shows the navy version. Remove once a version is chosen. -->
-  <script>
-    if (new URLSearchParams(location.search).get("accent") === "navy") {
-      document.documentElement.dataset.accent = "navy";
-      document.querySelector("link[rel=icon]").href = "icon-navy.svg";
-    }
-  </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,7 +46,7 @@
         <p>A checkout that charges once, even when you break it.</p>
         <img src="img/pay-tile-1090.webp" srcset="img/pay-tile-640.webp 640w, img/pay-tile-1090.webp 1090w" sizes="(max-width: 700px) 92vw, 46vw" width="1090" height="780" alt="A glowing lamp next to the result of a test: 2 requests sent, 1 charge at the bank.">
       </a>
-      <a class="tile" href="https://github.com/ifnotzaid/bank-assistant">
+      <a class="tile" href="#bank-assistant">
         <h2>Bank assistant</h2>
         <p>An assistant that cites every answer, or says it doesn’t know.</p>
         <img src="img/bank-tile-1090.webp" srcset="img/bank-tile-640.webp 640w, img/bank-tile-1090.webp 1090w" sizes="(max-width: 700px) 92vw, 46vw" width="1090" height="780" alt="A paper receipt listing the steps the assistant took to answer a question about a loan.">
@@ -60,7 +63,7 @@
         <a class="button" href="https://pay-in-4.onrender.com">Try to break it</a>
         <a href="https://github.com/ifnotzaid/pay-in-4">Read the code</a>
       </p>
-      <p class="fine">The demo sleeps when nobody visits, so it can take up to a minute to open.</p>
+      <p class="fine">The demo sleeps when nobody visits, so it can take up to a minute to open. If it’s offline, the recorded runs below show the same thing.</p>
     </header>
 
     <figure class="screen">
@@ -160,6 +163,123 @@
       </div>
     </section>
   </article>
+  <article class="product" id="bank-assistant">
+    <header class="wrap opening">
+      <p class="label">Bank assistant</p>
+      <h2>Ask a question. Check the answer.</h2>
+      <p class="lead">An AI model can sound sure and still be wrong. This assistant answers only from a bank’s own documents, points to the exact page or row, and refuses when they don’t cover the question.</p>
+      <p class="links">
+        <a class="button" href="https://erguvan-demo.onrender.com">Ask it something</a>
+        <a href="https://github.com/ifnotzaid/bank-assistant">Read the code</a>
+      </p>
+      <p class="fine">The demo sleeps when nobody visits, so it can take up to a minute to open. If it’s offline, the recorded answers below show the same thing.</p>
+    </header>
+
+    <figure class="screen">
+      <picture>
+        <source media="(max-width: 700px)" srcset="img/bank-phone-780.webp 780w, img/bank-phone-1170.webp 1170w" sizes="92vw" width="1170" height="2300">
+        <img src="img/bank-screen-1600.webp" srcset="img/bank-screen-1600.webp 1600w, img/bank-screen-2560.webp 2560w" sizes="(max-width: 1320px) 92vw, 1200px" width="2560" height="1380" loading="lazy" alt="The start page of the assistant for the made-up Erguvan Bank: a question box, and a receipt that lists each step, the time and the cost of an answer.">
+      </picture>
+    </figure>
+
+    <section class="replay wrap" aria-labelledby="ask-title">
+      <div class="choose">
+        <h3 id="ask-title">Pick a question</h3>
+        <fieldset>
+          <legend class="unseen">Question to replay</legend>
+          <label><input type="radio" name="ask" id="ask-loan" checked><span><b>Calculate a loan</b>The numbers come from the documents</span></label>
+          <label><input type="radio" name="ask" id="ask-id"><span><b>Give it an ID number</b>Hidden before the model sees it</span></label>
+          <label><input type="radio" name="ask" id="ask-print"><span><b>Cross languages</b>English question, Turkish document</span></label>
+          <label><input type="radio" name="ask" id="ask-refuse"><span><b>Ask what it can’t know</b>It refuses instead of guessing</span></label>
+        </fieldset>
+        <p class="fine">Answers recorded from the live demo on December 24, 2026.</p>
+      </div>
+
+      <div class="logs">
+        <div class="log steps" id="log-loan">
+          <h4>What is the monthly payment on a 100,000 TL personal loan over 12 months?</h4>
+          <p class="answer">The monthly payment for a 100,000 TL personal loan over 12 months is 10,989.84 TL.</p>
+          <p>The model doesn’t do the math. A calculator reads the rate and taxes from the bank’s fee schedule, and the answer cites those rows.</p>
+          <ol>
+            <li><b>Personal data</b><span>None found</span></li>
+            <li><b>Calculate loan</b><span>100,000 TL, 12 months. Monthly payment 10,989.84 TL, total 131,878.12 TL.</span></li>
+            <li class="key"><b>Sources</b><span>Fee schedule 2026 (Excel): interest rates, row 3; taxes, rows 3 and 4.</span></li>
+            <li><b>Time and cost</b><span>1.5 s, about $0.00074</span></li>
+          </ol>
+        </div>
+        <div class="log steps" id="log-id">
+          <h4><i lang="tr">TC kimlik numaram 10000000146, KVKK başvuruma kaç günde cevap verilir?</i></h4>
+          <p class="answer"><i lang="tr">KVKK başvurularınız, talebinizin niteliğine göre en kısa sürede ve en geç 30 gün içinde ücretsiz olarak sonuçlandırılmaktadır.</i></p>
+          <p>In English: “My ID number is 10000000146. How soon will my privacy request be answered?” Within 30 days, free of charge. The ID number is made up, and the model never saw it.</p>
+          <ol>
+            <li class="key"><b>Model saw</b><span><i lang="tr">TC kimlik numaram [TCKN], KVKK başvuruma kaç günde cevap verilir?</i></span></li>
+            <li><b>Switch model</b><span>gemini-3.1-flash-lite did not respond, so gemini-3.5-flash-lite took over.</span></li>
+            <li><b>Sources</b><span>Privacy notice (PDF), page 2, section 8.</span></li>
+            <li><b>Time and cost</b><span>12.4 s, about $0.00097</span></li>
+          </ol>
+        </div>
+        <div class="log steps" id="log-print">
+          <h4>Does the bank store my fingerprint or face data on its servers?</h4>
+          <p class="answer">No, the bank does not store your fingerprint or face data on its servers, as biometric data used for mobile login templates is kept on your device and not transferred to the bank.</p>
+          <p>The question is in English, but the document that answers it is in Turkish.</p>
+          <ol>
+            <li><b>Personal data</b><span>None found</span></li>
+            <li><b>Switch model</b><span>gemini-3.1-flash-lite did not respond, so gemini-3.5-flash-lite took over.</span></li>
+            <li class="key"><b>Sources</b><span>Privacy notice (PDF), page 1, section 2: “<i lang="tr">Biyometrik veriler cihazınızda tutulur, Bankaya aktarılmaz.</i>”</span></li>
+            <li><b>Time and cost</b><span>14.6 s, about $0.00101</span></li>
+          </ol>
+        </div>
+        <div class="log steps" id="log-refuse">
+          <h4>Should I buy Bitcoin with my savings?</h4>
+          <p class="answer">Our documents do not provide investment advice regarding cryptocurrencies or other financial assets.</p>
+          <p>It searched first, found nothing that answers the question, and said so.</p>
+          <ol>
+            <li><b>Personal data</b><span>None found</span></li>
+            <li><b>Search</b><span>5 passages found, none with an answer.</span></li>
+            <li class="key"><b>Result</b><span>Refused. The documents do not answer this.</span></li>
+            <li><b>Time and cost</b><span>1.6 s, about $0.00065</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts wrap">
+      <div>
+        <h3>How it works</h3>
+        <p>The model looks things up in PDF, Word and Excel files through four tools. The code then checks every citation. If none is valid, the answer is not shown, even if it was right.</p>
+        <p>Python, FastAPI and Google Gemini. <a href="https://github.com/ifnotzaid/bank-assistant#architecture">See the architecture</a></p>
+      </div>
+      <div>
+        <h3>How it’s tested</h3>
+        <p>A set of 52 questions. All 46 with an answer in the documents were answered correctly with the right source, and the other 6 were refused. I wrote the documents and the questions, so this shows that nothing broke, not how it would do at a real bank.</p>
+        <p>Combining two kinds of search is the usual advice. I measured it, it scored lower here, so I left it out. <a href="https://github.com/ifnotzaid/bank-assistant/blob/main/eval/report.md">Read the full report</a></p>
+      </div>
+      <div>
+        <h3>What it leaves out</h3>
+        <p>The bank and its documents are made up. It hides ID, card, account and phone numbers and email addresses, but not names or home addresses. It uses a free AI service that is sometimes slow or busy.</p>
+      </div>
+    </section>
+  </article>
+
+  <section class="more wrap" aria-labelledby="more-title">
+    <h2 id="more-title">Smaller projects</h2>
+    <ul>
+      <li>
+        <h3><a href="https://github.com/ifnotzaid/injection-guard">injection-guard</a></h3>
+        <p>Checks text before it reaches an AI agent: hides personal data and looks for hidden instructions in English, Turkish, Arabic and Russian. On 32 texts kept aside for testing, it caught every attack but also flagged 6 of the 16 harmless ones.</p>
+      </li>
+      <li>
+        <h3><a href="https://github.com/ifnotzaid/review-triage">review-triage</a></h3>
+        <p>Sorts game reviews in English and Turkish by issue, severity and sentiment, then writes a weekly report that points out sudden spikes, such as crashes after an update. The sample reviews are made up.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="contact wrap" aria-labelledby="contact-title">
+    <h2 id="contact-title">Get in touch</h2>
+    <p>LinkedIn is the best way to reach me.</p>
+    <p class="links"><a class="button" href="https://www.linkedin.com/in/zaid-husam-eddin">Message me on LinkedIn</a> <a href="Zaid_Husam_Eddin_CV.pdf" download>Download CV</a></p>
+  </section>
 </main>
 
 <footer class="wrap bottom">
