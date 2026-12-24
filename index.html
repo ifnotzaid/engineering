@@ -4,11 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zaid Husam Eddin, software engineer</title>
-  <meta name="description" content="Software engineer in Istanbul. A checkout that charges once even when you break it, and an AI assistant that shows its sources.">
+  <meta name="description" content="I build reliable software, including AI that shows its sources. Software engineer in Istanbul.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <!-- Preview only: ?accent=navy shows the navy version. Remove once a version is chosen. -->
+  <script>
+    if (new URLSearchParams(location.search).get("accent") === "navy") {
+      document.documentElement.dataset.accent = "navy";
+      document.querySelector("link[rel=icon]").href = "icon-navy.svg";
+    }
+  </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +33,7 @@
   <section class="intro wrap">
     <h1>Software that holds up. <span>AI you can check.</span></h1>
     <div class="who">
-      <p>I’m Zaid, a software engineer in Istanbul. I graduated from Istinye University in 2026, and I build things that keep working when something goes wrong.</p>
+      <p>I build reliable software, including AI that shows its sources. I’m a 2026 Software Engineering graduate of Istinye University, based in Istanbul.</p>
       <a class="button" href="Zaid_Husam_Eddin_CV.pdf" download>Download CV</a>
     </div>
 
@@ -38,7 +45,7 @@
       </a>
       <a class="tile" href="https://github.com/ifnotzaid/bank-assistant">
         <h2>Bank assistant</h2>
-        <p>An AI that shows its sources, or says it doesn’t know.</p>
+        <p>An assistant that cites every answer, or says it doesn’t know.</p>
         <img src="img/bank-tile-1090.webp" srcset="img/bank-tile-640.webp 640w, img/bank-tile-1090.webp 1090w" sizes="(max-width: 700px) 92vw, 46vw" width="1090" height="780" alt="A paper receipt listing the steps the assistant took to answer a question about a loan.">
       </a>
     </div>
